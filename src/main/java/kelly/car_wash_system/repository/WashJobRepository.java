@@ -23,6 +23,8 @@ public interface WashJobRepository extends JpaRepository<WashJob,UUID>{
     Optional<WashJob>findByVehicleType(String  vehicleType);
     Optional<WashJob>findByCustomers_Id(UUID id);
     Optional<WashJob>findByWashers_Id(UUID id);
+    Long countByJobDate(LocalDate jobDate);
+    Long countByStatus(JobStatus status);
     List<WashJob>findByStatusOrderByJobDateAsc(JobStatus status);
     List<WashJob>findByJobDateBetweenOrderByJobDateAsc(LocalDate start,LocalDate end);
     Boolean existsByWashers_IdAndJobDateAndStatusNot(UUID id,LocalDate jobDate,JobStatus status);

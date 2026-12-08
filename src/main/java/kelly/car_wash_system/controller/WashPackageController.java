@@ -20,7 +20,7 @@ import kelly.car_wash_system.model.WashPackage;
 import kelly.car_wash_system.service.WashPackageService;
 
 @RestController 
-@RequestMapping (value = "/api/washPackage")
+@RequestMapping (value = "/api/wash-packages")
 public class WashPackageController {
 
     @Autowired 
