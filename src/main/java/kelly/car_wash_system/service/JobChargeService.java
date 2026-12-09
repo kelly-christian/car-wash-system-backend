@@ -68,5 +68,8 @@ public class JobChargeService {
         jobChargeRepo.deleteById(id);
         return "jobCharge deleted successfull";
     }
+    public List<JobCharge>getAllJobCharge(){
+        return jobChargeRepo.findAll();
+    }
 
 }

@@ -48,5 +48,10 @@ public class JobChargeController {
         return new ResponseEntity<>(message,HttpStatus.OK);
     }
 
+   @GetMapping (value = "/all")
 
+   public ResponseEntity<List<JobCharge>>getAllJobCharge(){
+      List<JobCharge>message=jobChargeService.getAllJobCharge();
+      return new ResponseEntity<>(message,HttpStatus.OK);
+   }
 }
