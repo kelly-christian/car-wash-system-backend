@@ -21,7 +21,7 @@ public class WashBayService {
     public String saveBay(WashBay washBay){
 
         washBayRepo.save(washBay);
-        return "washBay saved successfull";
+        return "washBay saved successfully";
     }
 
     public String updateBay(WashBay washBay,UUID id){
@@ -29,7 +29,7 @@ public class WashBayService {
         Optional<WashBay> bay=washBayRepo.findById(id);
 
         if(bay.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washBay Id to update doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washBay Id to update does not exist");
 
         }
 
@@ -38,7 +38,7 @@ public class WashBayService {
          existingBay.setName(washBay.getName());
 
          washBayRepo.save(existingBay);
-         return "washBay updated successfull";
+         return "washBay updated successfully";
     }
 
     public String deleteBay(UUID id){
@@ -46,11 +46,11 @@ public class WashBayService {
         Optional<WashBay>bay=washBayRepo.findById(id);
 
         if (bay.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washBay Id to delete doesnt exist"); 
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washBay Id to delete does not exist"); 
         }
 
         washBayRepo.deleteById(id);
-        return "washBay deleted successfull";
+        return "washBay deleted successfully";
      
     }
 
@@ -63,7 +63,7 @@ public class WashBayService {
         Optional<WashBay>bay=washBayRepo.findById(id);
 
         if(bay.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washBay Id to display doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washBay does not exist");
         }
 
         return washBayRepo.findById(id);

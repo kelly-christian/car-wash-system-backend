@@ -25,8 +25,7 @@ public class Washer {
     private String lastName;
     private String phone;
 
-    @ManyToMany 
-    @JsonIgnore 
+    @ManyToMany  
     @JoinTable (name = "washer_wash_package",
         joinColumns = @JoinColumn (name="washer_id"),
         inverseJoinColumns=@JoinColumn (name="wash_package_id")

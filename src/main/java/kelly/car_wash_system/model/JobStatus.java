@@ -4,5 +4,5 @@ public enum JobStatus {
  BOOKED,
  IN_PROGRESS,
  FINISHED,
- CANCELED
+ CANCELLED
 }

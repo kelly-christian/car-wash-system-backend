@@ -32,18 +32,18 @@ public class JobChargeService {
         Optional<WashJob>washJ=washJobRepo.findById(washJobId);
 
         if(washJ.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washJob Id doesnt not exist"); 
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washJob Id does not not exist"); 
         }
         JobStatus status=washJ.get().getStatus();
 
         if(!status.equals(JobStatus.FINISHED)){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Job Charges are only for FINISHED washJob yet yours is "+washJ.get().getStatus());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Job Charges are only for FINISHED wash job yet yours is "+washJ.get().getStatus());
         }
 
         jobCharge.setWashJobs(washJ.get());
         jobCharge.setChargedDate(LocalDate.now());
         jobChargeRepo.save(jobCharge);
-        return "Job Charge is save successfull";
+        return "Job Charge saved successfully";
     }
 
     public List<JobCharge>findByCustomerCharges(String PlateNumber){
@@ -62,11 +62,11 @@ public class JobChargeService {
         Optional<JobCharge>jobC=jobChargeRepo.findById(id);
 
         if(jobC.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"jobCharge Id provided doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"jobCharge does not exist");
         }
 
         jobChargeRepo.deleteById(id);
-        return "jobCharge deleted successfull";
+        return "jobCharge deleted successfully";
     }
 
 }

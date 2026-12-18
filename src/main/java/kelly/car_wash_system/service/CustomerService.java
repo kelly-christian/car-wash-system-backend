@@ -25,7 +25,7 @@ public class CustomerService {
     public String saveCustomer(Customer customer){
 
         customerRepo.save(customer);
-        return "customer saved successfull";
+        return "customer saved successfully";
     }
 
     public String updateCustomer(Customer customer,UUID id){
@@ -33,7 +33,7 @@ public class CustomerService {
         Optional<Customer>custo=customerRepo.findById(id);
 
         if(custo.isEmpty()){
-         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Customer Id to update doesnt exist");
+         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Customer Id to update does not exist");
         }
 
         Customer existingCustomer=custo.get();
@@ -52,11 +52,11 @@ public class CustomerService {
         Optional<Customer>custo=customerRepo.findById(id);
 
         if(custo.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Customer id to delete doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Customer id to delete does not exist");
         }
 
         customerRepo.deleteById(id);
-        return "customerd deleted successfull";
+        return "customer deleted successfully";
     }
 
     public List<Customer>displayCustomer(){
@@ -81,7 +81,7 @@ public class CustomerService {
         Optional<Washer>washer=washerRepo.findById(washerId);
 
         if(washer.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer Id doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer Id does not exist");
         }
 
         return customerRepo.findByCustomersOfWasher(washerId);

@@ -76,7 +76,7 @@ public class WasherController {
         return new ResponseEntity<>(message,HttpStatus.OK);
     }
 
-    @PutMapping (value = "/{id}/washPackage/{washPackageId}")
+    @PutMapping (value = "/{id}/wash-packages/{washPackageId}")
 
     public ResponseEntity<String>addWashPackageToWasher(@PathVariable UUID id,@PathVariable UUID washPackageId){
 
@@ -84,7 +84,7 @@ public class WasherController {
         return new ResponseEntity<>(message,HttpStatus.OK);
     }
 
-    @PatchMapping (value = "/{id}/washBay")
+    @PatchMapping (value = "/{id}/wash-bay")
 
     public ResponseEntity<String>changeWashBay(@PathVariable UUID id,@RequestParam int bayNumber){
 

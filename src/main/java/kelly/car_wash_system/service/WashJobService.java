@@ -38,20 +38,20 @@ public class WashJobService {
         Optional<Customer>custo=customerRepo.findById(customerId);
 
         if(custo.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"customer ID provided doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"customer ID provided does not exist");
         }
     
         Optional<Washer>washeR=washerRepo.findById(washerId);
 
         if(washeR.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer ID provided doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer ID provided does not exist");
         }
 
         if(washJob.getJobDate().isBefore(LocalDate.now())){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"wash job date can not be in the past");
         }
 
-        Boolean jobExists=washJobRepo.existsByWashers_IdAndJobDateAndStatusNot(washerId,washJob.getJobDate(),JobStatus.CANCELED);
+        Boolean jobExists=washJobRepo.existsByWashers_IdAndJobDateAndStatusNot(washerId,washJob.getJobDate(),JobStatus.CANCELLED);
         
         if(jobExists){
             throw new ResponseStatusException(HttpStatus.CONFLICT,"washer already has wash job on that date");
@@ -62,7 +62,7 @@ public class WashJobService {
 
         washJob.setStatus(JobStatus.BOOKED);
         washJobRepo.save(washJob);
-        return "washJOb saved successfull";
+        return "wash job saved successfully";
 
 
     }
@@ -72,19 +72,19 @@ public class WashJobService {
         Optional<WashJob> washJ=washJobRepo.findById(id);
 
         if(washJ.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washJob ID provided doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washJob ID provided does not exist");
         }
 
         Optional<Customer>custo=customerRepo.findById(customerId);
 
         if(custo.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"customer ID provided doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"customer ID provided does not exist");
         }
     
         Optional<Washer>washeR=washerRepo.findById(washerId);
 
         if(washeR.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer ID provided doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer ID provided does not exist");
         }
         
 
@@ -100,7 +100,7 @@ public class WashJobService {
          existingWashJob.setWashers(newWasher);
 
          washJobRepo.save(existingWashJob);
-         return "washJob updated successfull";
+         return "washJob updated successfully";
     }
 
     public String deleteWashJob(UUID id){
@@ -108,17 +108,17 @@ public class WashJobService {
         Optional<WashJob> washJ=washJobRepo.findById(id);
 
         if(washJ.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washJob ID provided tobe deleted doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washJob ID provided tobe deleted does not exist");
         }
 
         Boolean hasJobCharge=jobChargeRepo.existsByWashJobs(washJ.get());
 
         if(hasJobCharge){
-            throw new ResponseStatusException(HttpStatus.CONFLICT,"this washJob has JobCharge delete them first");
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"this washJob has Job Charge delete them first");
         }
 
         washJobRepo.deleteById(id);
-        return "washJob deleted successfull";
+        return "washJob deleted successfully";
 
     }
 
@@ -154,8 +154,8 @@ public class WashJobService {
 
         Boolean allowedStatus=(currentStatus==JobStatus.BOOKED 
             &&(newStatus==JobStatus.IN_PROGRESS 
-            || newStatus==JobStatus.CANCELED)) || (currentStatus==JobStatus.IN_PROGRESS 
-            &&(newStatus==JobStatus.FINISHED || newStatus==JobStatus.CANCELED)
+            || newStatus==JobStatus.CANCELLED)) || (currentStatus==JobStatus.IN_PROGRESS 
+            &&(newStatus==JobStatus.FINISHED || newStatus==JobStatus.CANCELLED)
             );
 
         if(!allowedStatus){
@@ -164,7 +164,7 @@ public class WashJobService {
         
         washJ.setStatus(newStatus);
         washJobRepo.save(washJ);
-        return "status updated successfull";
+        return "status updated successfully";
     }
 
     public List<Object[]>washJobPerStatus(){
@@ -178,7 +178,7 @@ public class WashJobService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer is absent");
         }
         
-        int cancelled=washJobRepo.cancelJobsByWasherAndDate(JobStatus.CANCELED, washerId, date, JobStatus.FINISHED);
+        int cancelled=washJobRepo.cancelJobsByWasherAndDate(JobStatus.CANCELLED, washerId, date, JobStatus.FINISHED);
 
         return cancelled +"washJobs cancelled";
     }

@@ -32,19 +32,19 @@ public class WasherService {
          Optional<WashBay>bay=washBayRepo.findById(washBayId);
 
          if(bay.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"bayId provided doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"bayId provided does not exist");
          }
 
          for(UUID washPackageId:washPackageIds){
             Optional<WashPackage>washP=washPackageRepo.findById(washPackageId);
             if(washP.isEmpty()){
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackages id provided doesnt exist");
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackages id provided does not exist");
             }
             washer.getWashPackages().add(washP.get());
          }
          washer.setWashBays(bay.get());
          washerRepo.save(washer);
-         return "washer saved successfull";
+         return "washer saved successfully";
      
     }
 
@@ -54,7 +54,7 @@ public class WasherService {
         Optional<Washer>washeR=washerRepo.findById(id);
 
          if(bay.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"bayId provided to update doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"bayId provided to update does not exist");
          }
          
 
@@ -63,7 +63,7 @@ public class WasherService {
             Optional<WashPackage>washP=washPackageRepo.findById(washPackageId);
 
             if(washP.isEmpty()){
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackages Ids to be updated doesnt exist");
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackages Ids to be updated does not exist");
             }
             packageList.add(washP.get());
          }
@@ -81,7 +81,7 @@ public class WasherService {
           }
 
           washerRepo.save(existingWasher);
-          return "washer updated successfull";
+          return "washer updated successfully";
 
     }
 
@@ -90,11 +90,11 @@ public class WasherService {
        Optional<Washer>washeR=washerRepo.findById(id);
 
        if(washeR.isEmpty()){
-         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer id to be deleted doesnt exist");
+         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer id to be deleted does not exist");
        }
 
        washerRepo.deleteById(id);
-       return "washer deleted successful";
+       return "washer deleted successfully";
     }
 
     public List<Washer>displayAllWasher(){
@@ -107,7 +107,7 @@ public class WasherService {
       Optional<Washer>wash=washerRepo.findById(id);
 
       if(wash.isEmpty()){
-         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer  Id to displayed doesnt exist");
+         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washer  Id to displayed does not exist");
 
       }
 
@@ -125,25 +125,25 @@ public class WasherService {
       Optional<Washer>washer=washerRepo.findById(id);
 
       if(washer.isEmpty()){
-         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Washer Id doesnt exist");
+         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Washer Id does not exist");
       }
       
       Optional<WashPackage>washP=washPackageRepo.findById(washPackageId);
 
       if(washP.isEmpty()){
-         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"WashPackage Id doesnt exist");
+         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"WashPackage Id does not exist");
       }
       
       Washer washeR=washer.get();
       WashPackage washPa=washP.get();
 
       if(washeR.getWashPackages().contains(washPa)){
-         throw new ResponseStatusException(HttpStatus.CONFLICT,"washer already has that washpackage");
+         throw new ResponseStatusException(HttpStatus.CONFLICT,"washer already has that wash package");
       }
 
       washeR.getWashPackages().add(washPa);
       washerRepo.save(washeR);
-      return "washPackage added to a washer successfull";
+      return "wash package added to a washer successfully";
 
    }
 
@@ -152,11 +152,11 @@ public class WasherService {
       Optional<Washer>washer=washerRepo.findById(id);
 
       if(washer.isEmpty()){
-         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Washer Id doesnt exists");
+         throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Washer Id does not exists");
       }
 
       WashBay newBay=washBayRepo.findByBayNumber(bayNumber)
-      .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"bayNumber doesnt exist"));
+      .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"bayNumber does not exist"));
 
       Boolean taken=washerRepo.existsByWashBays(newBay);
 
@@ -166,7 +166,8 @@ public class WasherService {
 
       Washer washeR=washer.get();
       washeR.setWashBays(newBay);
-      return "Washbay changed successfull";
+      washerRepo.save(washeR);
+      return "Washbay changed successfully";
    }
 
 

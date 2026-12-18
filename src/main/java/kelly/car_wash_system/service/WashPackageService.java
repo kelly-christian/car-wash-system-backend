@@ -21,7 +21,7 @@ public class WashPackageService {
     public String saveWashPackage(WashPackage washPackage){
 
         washPackageRepo.save(washPackage);
-        return "washPackage saved successfull";
+        return "washPackage saved successfully";
     }
 
     public String updateWashPackage(WashPackage washPackage,UUID id){
@@ -29,14 +29,14 @@ public class WashPackageService {
         Optional<WashPackage>wash=washPackageRepo.findById(id);
 
         if(wash.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackage Id to update doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackage Id to update does not exist");
         }
 
         WashPackage existingWashPackage=wash.get();
          existingWashPackage.setName(washPackage.getName());
 
          washPackageRepo.save(existingWashPackage);
-         return "washPackage updated successfull";
+         return "washPackage updated successfully";
     }
 
     public String deleteWashPackage(UUID id){
@@ -44,11 +44,11 @@ public class WashPackageService {
         Optional<WashPackage>wash=washPackageRepo.findById(id);
 
         if(wash.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackage Id to delete doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackage Id to delete does not exist");
         }
 
         washPackageRepo.deleteById(id);
-        return "washPackage deleted successfull";
+        return "washPackage deleted successfully";
 
     }
 
@@ -61,7 +61,7 @@ public class WashPackageService {
         Optional<WashPackage>wash=washPackageRepo.findById(id);
 
         if(wash.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackage Id to be displayed doesnt exist");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"washPackage Id to be displayed does not exist");
         }
 
         return washPackageRepo.findById(id);
